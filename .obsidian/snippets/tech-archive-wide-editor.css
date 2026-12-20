@@ -1,14 +1,27 @@
 /* 技术学习档案：编辑页与阅读页的舒适宽度 */
 
 body {
-  --file-line-width: 900px;
-  --line-width-wide: 1120px;
+  --file-line-width: 1040px;
+  --line-width-wide: 1240px;
+}
+
+/* 外层是画布，正文区域是独立的纸张 */
+.markdown-source-view.mod-cm6,
+.markdown-preview-view {
+  background: var(--background-secondary);
 }
 
 /* Live Preview / Source 模式 */
 .markdown-source-view.mod-cm6 .cm-sizer {
   width: min(100%, var(--file-line-width));
   max-width: var(--file-line-width);
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 42px 58px 72px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   margin-inline: auto;
 }
 
@@ -21,6 +34,13 @@ body {
 .markdown-preview-view .markdown-preview-sizer {
   width: min(100%, var(--file-line-width));
   max-width: var(--file-line-width);
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 42px 58px 72px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   margin-inline: auto;
 }
 
@@ -39,5 +59,11 @@ body {
 @media screen and (max-width: 700px) {
   body {
     --file-line-width: calc(100vw - 32px);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-sizer,
+  .markdown-preview-view .markdown-preview-sizer {
+    padding: 24px 20px 48px;
+    border-radius: 6px;
   }
 }
