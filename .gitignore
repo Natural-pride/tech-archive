@@ -1,0 +1,15 @@
+# Obsidian machine-specific UI state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/.trash/
+
+# Local operating-system files
+.DS_Store
+Thumbs.db
+
+# Python generated files from experiments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
