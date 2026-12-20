@@ -1,0 +1,43 @@
+/* 技术学习档案：编辑页与阅读页的舒适宽度 */
+
+body {
+  --file-line-width: 900px;
+  --line-width-wide: 1120px;
+}
+
+/* Live Preview / Source 模式 */
+.markdown-source-view.mod-cm6 .cm-sizer {
+  width: min(100%, var(--file-line-width));
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+}
+
+.markdown-source-view.mod-cm6 .cm-contentContainer {
+  width: 100%;
+  max-width: none;
+}
+
+/* 阅读模式 */
+.markdown-preview-view .markdown-preview-sizer {
+  width: min(100%, var(--file-line-width));
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+}
+
+/* 宽表格和代码块保留横向空间，不缩小正文 */
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-preview-view {
+  overflow-wrap: break-word;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:has(.HyperMD-table),
+.markdown-preview-view table,
+.markdown-preview-view pre {
+  max-width: var(--line-width-wide);
+}
+
+@media screen and (max-width: 700px) {
+  body {
+    --file-line-width: calc(100vw - 32px);
+  }
+}
