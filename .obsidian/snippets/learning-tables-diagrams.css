@@ -1,0 +1,14 @@
+.markdown-rendered :is(.el-table,.table-wrapper),.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {width:100%;max-width:100%;overflow-x:auto}
+:is(.markdown-rendered,.cm-table-widget) table:not(.dataview) {
+ width:100%!important;max-width:100%;table-layout:auto;
+ --table-header-background:color-mix(in srgb,var(--interactive-accent) 10%,var(--background-primary));
+ --table-cell-padding:9px 14px;
+ font-size:0.96em
+}
+:is(.markdown-rendered,.cm-table-widget) table :is(td,th) {padding:9px 14px;line-height:1.6;vertical-align:middle;overflow-wrap:anywhere;word-break:normal}
+:is(.markdown-rendered,.cm-table-widget) table th {font-weight:650;background:var(--table-header-background);color:var(--text-normal)}
+:is(.markdown-rendered,.cm-table-widget) table tbody tr:nth-child(even) {background:color-mix(in srgb,var(--background-secondary) 55%,transparent)}
+:is(.markdown-rendered,.cm-table-widget) table tbody tr:hover {background:var(--background-modifier-hover)}
+:is(.markdown-rendered,.cm-table-widget) table :is(td,th)[align=center]{text-align:center;min-width:5em}
+:is(.markdown-rendered,.markdown-source-view) .mermaid {max-width:100%;overflow:auto;padding:16px 8px;margin:12px auto;border:1px solid var(--background-modifier-border);border-radius:10px;background:var(--background-primary)}
+:is(.markdown-rendered,.markdown-source-view) .mermaid svg {display:block;margin:auto;max-width:100%;height:auto}

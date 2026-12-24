@@ -1,0 +1,1369 @@
+/* src/tree.css */
+:where(.treepad-tree) .previewtools {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+:where(.treepad-tree) .node-stats {
+  padding: 2px 6px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+:where(.treepad-tree) .zoomlabel {
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--chrome);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+:where(.treepad-tree) .zoomlabel:active {
+  background: var(--hover);
+}
+:where(.treepad-tree) .tree-alignment {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 4px;
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.treepad-switch {
+  appearance: none;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: inherit;
+  background:
+    radial-gradient(
+      circle,
+      var(--surface) 5.5px,
+      transparent 6px) left center / 18px 18px no-repeat #828282;
+  transition: background-color .12s, background-position .12s;
+}
+.treepad-switch:checked {
+  background-color: var(--accent);
+  background-position: right center;
+}
+.treepad-switch:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .treepad-switch {
+    appearance: auto;
+  }
+}
+:where(.treepad-tree) .previewbody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  background: var(--surface);
+}
+:where(.treepad-tree) .previewbody.panning {
+  cursor: grabbing;
+}
+:where(.treepad-tree) .previewbody:active {
+  user-select: none;
+}
+:where(.treepad-tree) .stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+:where(.treepad-tree) .wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+:where(.treepad-tree) .node {
+  --node-background:#f3f3f3;
+  --node-pad-block:1.5px;
+  --node-pad-inline:3.5px;
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  max-width: 250px;
+  min-height: 22px;
+  padding: var(--node-pad-block) var(--node-pad-inline);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.48;
+  text-align: left;
+  cursor: pointer;
+  white-space: normal;
+  transition: background-color .12s;
+}
+:where(.treepad-tree) .node:hover,
+:where(.treepad-tree) .node:focus-within {
+  z-index: 10;
+}
+:where(.treepad-tree) .node[data-type=heading] {
+  font-weight: 650;
+}
+:where(.treepad-tree) .node[data-depth="1"][data-type=heading] {
+  font-weight: 720;
+}
+:where(.treepad-tree) .node[data-type=virtual] {
+  width: 8px;
+  min-width: 8px;
+  max-width: 8px;
+  height: 8px;
+  min-height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--outline);
+}
+:where(.treepad-tree) .node[data-type=virtual].has-label {
+  width: max-content;
+  min-width: 24px;
+  max-width: 250px;
+  height: auto;
+  min-height: 22px;
+  padding: var(--node-pad-block) var(--node-pad-inline);
+  background: var(--node-background);
+  border-radius: 6px;
+  font-weight: 650;
+}
+:where(.treepad-tree) .node[data-type=virtual].has-label.selected {
+  background: var(--subtree-root);
+}
+:where(.treepad-tree) .node.selected-descendant {
+  background: var(--subtree-descendants);
+}
+:where(.treepad-tree) .node.selected {
+  background: var(--subtree-root);
+  outline: 0;
+}
+:where(.treepad-tree),
+:where(.treepad-tree) .stage.is-exporting {
+  --mark-red:#ffb5ad;
+  --mark-orange:var(--important);
+  --mark-yellow:#fbe28c;
+  --mark-cyan:#ade0f0;
+  --mark-blue:#bccbff;
+  --mark-purple:#dbc3f5;
+  --mark-pink:#f9c1dc;
+  --mark-red-selected:#f8938a;
+  --mark-orange-selected:var(--important-selected);
+  --mark-yellow-selected:#f3cd55;
+  --mark-cyan-selected:#80cbe3;
+  --mark-blue-selected:#99aefc;
+  --mark-purple-selected:#c7a3ef;
+  --mark-pink-selected:#f29cc6;
+}
+:where(.treepad-tree) [data-mark=red] {
+  --mark-bg:var(--mark-red);
+  --mark-selected:var(--mark-red-selected);
+}
+:where(.treepad-tree) [data-mark=orange] {
+  --mark-bg:var(--mark-orange);
+  --mark-selected:var(--mark-orange-selected);
+}
+:where(.treepad-tree) [data-mark=yellow] {
+  --mark-bg:var(--mark-yellow);
+  --mark-selected:var(--mark-yellow-selected);
+}
+:where(.treepad-tree) [data-mark=cyan] {
+  --mark-bg:var(--mark-cyan);
+  --mark-selected:var(--mark-cyan-selected);
+}
+:where(.treepad-tree) [data-mark=blue] {
+  --mark-bg:var(--mark-blue);
+  --mark-selected:var(--mark-blue-selected);
+}
+:where(.treepad-tree) [data-mark=purple] {
+  --mark-bg:var(--mark-purple);
+  --mark-selected:var(--mark-purple-selected);
+}
+:where(.treepad-tree) [data-mark=pink] {
+  --mark-bg:var(--mark-pink);
+  --mark-selected:var(--mark-pink-selected);
+}
+:where(.treepad-tree) .node[data-mark] {
+  --node-background:var(--mark-bg);
+  background: var(--node-background);
+}
+:where(.treepad-tree) .node[data-mark]:is(.selected, .editing) {
+  background: var(--mark-selected);
+}
+:where(.treepad-tree) .node.drag-source {
+  opacity: .35;
+}
+:where(.treepad-tree) .node.drop-child {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:where(.treepad-tree) .node.drop-before:before,
+:where(.treepad-tree) .node.drop-after:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--focus);
+  border-radius: 3px;
+}
+:where(.treepad-tree) .node.drop-before:before {
+  top: -4px;
+}
+:where(.treepad-tree) .node.drop-after:after {
+  bottom: -4px;
+}
+:where(.treepad-tree) .drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 99;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-popover);
+  padding: 7px 9px;
+  font-size: 12px;
+  color: var(--ink);
+  max-width: 230px;
+  overflow-wrap: anywhere;
+  opacity: .92;
+}
+:where(.treepad-tree) .node .label {
+  display: block;
+  max-width: 230px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  flex: 0 1 auto;
+}
+:where(.treepad-tree) .node .label.has-task {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: .35em;
+}
+:where(.treepad-tree) .node .label[hidden] {
+  display: none;
+}
+:where(.treepad-tree) .node {
+  --body-width:360px;
+  --body-ink:63%;
+  --body-fill:var(--chrome);
+}
+:where(.treepad-tree) .stage.is-exporting .node {
+  --body-fill:#fff;
+}
+:where(.treepad-tree) .node.has-body {
+  flex-direction: column;
+  max-width: none;
+}
+:where(.treepad-tree) .node-body {
+  display: block;
+  max-width: 230px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+:where(.treepad-tree) .node-body[data-kind=paragraph] {
+  white-space: pre-line;
+}
+:where(.treepad-tree) .node-body:not([data-kind=paragraph]) {
+  min-width: min-content;
+  max-width: var(--body-width);
+}
+:where(.treepad-tree) .node-body.has-title {
+  color: var(--muted);
+  color: color-mix(in srgb, var(--ink) var(--body-ink), transparent);
+  font-size: .75em;
+}
+:where(.treepad-tree) .node[data-mark] {
+  --body-ink:70%;
+}
+:where(.treepad-tree) .node .label.has-task:not([hidden]) ~ .node-body {
+  padding-left: calc(1.35em / .75);
+}
+:where(.treepad-tree) .node-body :is(.tp-paragraph, .tp-heading, th, td) {
+  white-space: pre-line;
+}
+:where(.treepad-tree) .node-body :is(.tp-paragraph, .tp-heading, .tp-list, .tp-code, .tp-quote, .tp-table, .tp-rule) + * {
+  margin-top: 4px;
+}
+:where(.treepad-tree) .node-body .tp-heading {
+  font-weight: 700;
+}
+:where(.treepad-tree) .node-body .tp-quote {
+  margin: 0;
+  padding: 0 0 0 8px;
+  border: 0;
+  border-left: 3px solid var(--outline);
+}
+:where(.treepad-tree) .node-body .tp-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: .4em;
+}
+:where(.treepad-tree) .node-body .tp-marker {
+  font-variant-numeric: tabular-nums;
+}
+:where(.treepad-tree) .node-body .tp-rule {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--outline);
+}
+:where(.treepad-tree) .node-body .tp-code {
+  margin: 0;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: var(--body-fill);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+:where(.treepad-tree) .node .node-body .tp-code code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  color: inherit;
+}
+:where(.treepad-tree) .node-body .tp-table {
+  width: auto;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.45;
+}
+:where(.treepad-tree) .node-body :is(th, td) {
+  min-width: calc(min(var(--cell-text), 8ch) + 13px);
+  padding: 2px 6px;
+  border: 1px solid var(--outline);
+  font-weight: 400;
+  vertical-align: top;
+}
+:where(.treepad-tree) .node-body th {
+  font-weight: 650;
+  background: var(--body-fill);
+}
+:where(.treepad-tree) .node .node-task {
+  font: inherit;
+  width: 1em;
+  height: 1em;
+  align-self: start;
+  margin: calc((1lh - 1em) / 2) 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+:where(.treepad-tree) .node.has-math {
+  max-width: none;
+}
+:where(.treepad-tree) .node.has-math :is(.label, .node-body) {
+  min-width: min-content;
+}
+:where(.treepad-tree) .tp-math {
+  display: inline-block;
+  line-height: 0;
+  white-space: nowrap;
+}
+:where(.treepad-tree) .tp-math[data-math=display] {
+  display: block;
+}
+:where(.treepad-tree) .tp-math.tp-math mjx-container[jax] {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  direction: ltr;
+  text-align: left;
+}
+:where(.treepad-tree) .tp-math svg {
+  display: inline;
+  overflow: visible;
+}
+:where(.treepad-tree) .tp-math svg svg {
+  overflow: hidden;
+}
+:where(.treepad-tree) .tp-math :is(line[data-line], rect[data-frame]) {
+  stroke-width: 70px;
+  fill: none;
+}
+:where(.treepad-tree) .tp-math .mjx-dashed {
+  stroke-dasharray: 140;
+}
+:where(.treepad-tree) .tp-math .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0, 140;
+}
+:where(.treepad-tree) .tp-math g[data-mml-node=mtable] > g > svg {
+  overflow: visible;
+}
+:where(.treepad-tree) .node-body:has(.tp-diagram) {
+  max-width: none;
+}
+:where(.treepad-tree) .tp-diagram {
+  width: max-content;
+  padding: 4px;
+  border-radius: 4px;
+  background: var(--surface);
+  line-height: 0;
+  --pele-bg:var(--surface);
+  --pele-fg:var(--ink);
+  --pele-line:var(--ink);
+  --pele-accent:var(--accent);
+  --pele-muted:color-mix(in srgb,var(--ink) 64%,var(--surface));
+  --pele-surface:color-mix(in srgb,var(--ink) 5%,var(--surface));
+  --pele-surface-alt:color-mix(in srgb,var(--ink) 11%,var(--surface));
+  --pele-border:color-mix(in srgb,var(--ink) 52%,var(--surface));
+}
+:where(.treepad-tree) .tp-diagram svg {
+  display: block;
+  max-width: none;
+}
+:where(.treepad-tree) .tp-diagram-link text {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:where(.treepad-tree) .tp-diagram-link:focus-visible,
+:where(.treepad-tree) [data-diagram-link-menu]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:where(.treepad-tree) [data-diagram-link-menu] {
+  cursor: pointer;
+}
+:where(.treepad-tree) [data-diagram-link-menu] text {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+:where(.treepad-tree) .diagram-link-menu {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 17;
+  display: flex;
+  flex-direction: column;
+  min-width: 112px;
+  max-width: min(280px, calc(100% - 12px));
+  max-height: min(240px, calc(100% - 12px));
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popover);
+}
+:where(.treepad-tree) .diagram-link-menu[hidden] {
+  display: none;
+}
+:where(.treepad-tree) .diagram-link-menu a {
+  display: block;
+  padding: 8px 10px;
+  color: var(--text);
+  border-radius: var(--radius-small);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (pointer: coarse) {
+  :where(.treepad-tree) .diagram-link-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+:where(.treepad-tree) .diagram-link-menu a:hover,
+:where(.treepad-tree) .diagram-link-menu a:focus-visible {
+  background: var(--hover);
+}
+:where(.treepad-tree) .node :is(.label, .node-body) strong {
+  font-weight: 750;
+}
+:where(.treepad-tree) .node :is(.label, .node-body) em {
+  font-style: italic;
+  font-synthesis: style;
+}
+:where(.treepad-tree) .node :is(.label, .node-body) del {
+  text-decoration: line-through;
+}
+:where(.treepad-tree) .node :is(.label, .node-body) a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  :where(.treepad-tree) .zoomlabel:hover {
+    background: var(--hover);
+  }
+  :where(.treepad-tree) .tree-alignment:hover {
+    background: var(--chrome);
+  }
+  :where(.treepad-tree) .previewbody:not([data-input=touch]) .node:hover:not([data-type=virtual], .selected, .selected-descendant, [data-important], .editing) {
+    background: var(--hover);
+  }
+  :where(.treepad-tree) .node :is(.label, .node-body) a:hover {
+    background: var(--selection);
+  }
+}
+:where(.treepad-tree) .node :is(.label, .node-body) a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:where(.treepad-tree) .node :is(.label, .node-body) code {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: .92em;
+  background: var(--surface);
+  border-radius: 3px;
+  padding: 1px 3px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+:where(.treepad-tree) .node-edit {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  outline: 0;
+  box-shadow: none;
+  appearance: none;
+  resize: none;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+:where(.treepad-tree) .node-edit-wrap {
+  --node-edit-text-scale:1;
+  position: relative;
+  flex: none;
+  transform-origin: top left;
+}
+:where(.treepad-tree) .node-edit-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+:where(.treepad-tree) .node-edit-measure {
+  position: absolute;
+  width: max-content;
+  max-width: calc(230px / var(--node-edit-text-scale));
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
+}
+:where(.treepad-tree) .node-edit-wrap[data-touch] {
+  font-size: 16px;
+  transform: scale(var(--node-edit-enlargement,1));
+}
+:where(.treepad-tree) .node-edit-wrap[data-touch] .node-edit {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(100% / var(--node-edit-text-scale));
+  transform: scale(var(--node-edit-text-scale));
+  transform-origin: top left;
+}
+:where(.treepad-tree) .node-edit-wrap[data-in-place] {
+  position: absolute;
+  transform: scale(calc(var(--treepad-edit-field-scale,1) * var(--node-edit-enlargement,1)));
+}
+:where(.treepad-tree) .text-editor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--focus);
+  border-radius: 6px;
+  box-shadow: var(--shadow-popover);
+  font-size: 13px;
+  line-height: 1.48;
+  cursor: auto;
+}
+:where(.treepad-tree) .text-editor .text-editor-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  outline: 0;
+  box-shadow: none;
+  appearance: none;
+  resize: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  user-select: text;
+  tab-size: 4;
+}
+:where(.treepad-tree) .text-editor:not([data-kind=paragraph], [data-kind=quote], [data-kind=heading], [data-kind=footnote]) :is(.text-editor-input, .text-editor-latest) {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: 12px;
+}
+:where(.treepad-tree) .previewbody[data-input=touch] .text-editor .text-editor-input {
+  font-size: 16px;
+}
+:where(.treepad-tree) .text-editor-note:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+:where(.treepad-tree) .text-editor-message {
+  flex: 1 1 auto;
+  min-height: 18px;
+  overflow: auto;
+}
+:where(.treepad-tree) .text-editor-note {
+  box-sizing: border-box;
+  flex: none;
+  padding: 6px 8px 8px;
+  border-top: 1px solid var(--outline);
+  font-size: 12px;
+}
+:where(.treepad-tree) .text-editor-note p {
+  margin: 0;
+}
+:where(.treepad-tree) .text-editor-latest {
+  margin: 4px 0 0;
+  padding: 4px 6px;
+  overflow: auto;
+  border-radius: 4px;
+  background: var(--chrome);
+  color: inherit;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+:where(.treepad-tree) .text-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+:where(.treepad-tree) .text-editor-note .text-actions {
+  flex: none;
+  margin-top: 6px;
+}
+:where(.treepad-tree) .text-action {
+  height: auto;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+:where(.treepad-tree) .text-action:hover {
+  background: var(--hover);
+}
+:where(.treepad-tree) .previewbody[data-input=touch] .text-action {
+  min-height: 36px;
+}
+:where(.treepad-tree) .kept-text {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 41;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-popover);
+  font-size: 12px;
+  cursor: auto;
+}
+:where(.treepad-tree) .kept-text[hidden] {
+  display: none;
+}
+:where(.treepad-tree) .previewbody[data-input=touch] .node[data-type=draft] .label {
+  min-height: 1lh;
+}
+:where(.treepad-tree) .node-edit-wrap:is([data-new-node], [data-in-place]) {
+  position: absolute;
+  inset: var(--node-pad-block) auto auto var(--node-pad-inline);
+}
+:where(.treepad-tree) .node-edit-wrap:is([data-new-node], [data-in-place])::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1px - var(--node-pad-block)) calc(-1px - var(--node-pad-inline));
+  background: var(--subtree-root);
+  border-radius: 6px;
+  pointer-events: none;
+}
+:where(.treepad-tree) .node[data-mark] .node-edit-wrap[data-in-place]::before {
+  background: var(--mark-selected);
+}
+:where(.treepad-tree) .node-edit:focus,
+:where(.treepad-tree) .node-edit:focus-visible {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+:where(.treepad-tree) .node.editing {
+  z-index: 30;
+  background: var(--subtree-root);
+}
+:where(.treepad-tree) .node.editing.editing-in-place {
+  background: transparent;
+  transition: none;
+}
+:where(.treepad-tree) .node-controls {
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popover);
+}
+:where(.treepad-tree) .previewbody[data-input=touch] {
+  --node-control-size:var(--touch-node-control-size,32px);
+}
+@media (pointer: coarse) {
+  :where(.treepad-tree) .previewbody {
+    --node-control-size:var(--touch-node-control-size,32px);
+  }
+}
+:where(.treepad-tree) .node {
+  --node-control-reach:calc(var(--node-control-size,24px) / 2 + 1px);
+}
+:where(.treepad-tree) .node > .node-controls {
+  position: absolute;
+  left: 50%;
+  bottom: max(calc(100% + 4px * var(--treepad-control-scale,1)), calc(50% + (var(--node-control-size,24px) / 2 + 4px) * var(--treepad-control-scale,1)));
+  z-index: 20;
+  transform: translateX(-50%) scale(var(--treepad-control-scale,1));
+  transform-origin: center bottom;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+:where(.treepad-tree) .node-add,
+:where(.treepad-tree) .node-add-sibling,
+:where(.treepad-tree) .node-importance,
+:where(.treepad-tree) .node-controls button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--node-control-size,24px);
+  height: var(--node-control-size,24px);
+  padding: 0;
+  color: var(--text);
+  line-height: 0;
+}
+:where(.treepad-tree) .node-add,
+:where(.treepad-tree) .node-add-sibling,
+:where(.treepad-tree) .node-importance {
+  border: 1px solid var(--accent-line,var(--outline));
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+:where(.treepad-tree) .node-controls button {
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+}
+:where(.treepad-tree) .node-controls button:hover,
+:where(.treepad-tree) .node-add:hover,
+:where(.treepad-tree) .node-add-sibling:hover,
+:where(.treepad-tree) .node-importance:hover {
+  background: var(--hover);
+  background: color-mix(in srgb, var(--hover) 80%, transparent);
+}
+:where(.treepad-tree) .node-controls button:is(:disabled, [aria-disabled=true]) {
+  opacity: .35;
+  cursor: default;
+  background: transparent;
+}
+:where(.treepad-tree) .node-importance[data-mark] {
+  background: var(--mark-bg);
+  background: color-mix(in srgb, var(--mark-bg) 80%, transparent);
+  color: var(--ink);
+}
+:where(.treepad-tree) .node-add svg,
+:where(.treepad-tree) .node-add-sibling svg,
+:where(.treepad-tree) .node-importance svg,
+:where(.treepad-tree) .node-controls button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+:where(.treepad-tree) .control-mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.treepad-tree) .node > .node-add,
+:where(.treepad-tree) .node > .node-add-sibling,
+:where(.treepad-tree) .node > .node-importance {
+  position: absolute;
+  z-index: 21;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+:where(.treepad-tree) .node > .node-add {
+  top: 50%;
+  left: max(100%, calc(50% + var(--node-control-reach) * var(--treepad-control-scale,1)));
+  transform: translateY(-50%) scale(var(--treepad-control-scale,1));
+  transform-origin: left center;
+}
+:where(.treepad-tree) .node > .node-add-sibling {
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%) scale(var(--treepad-control-scale,1));
+  transform-origin: center top;
+}
+:where(.treepad-tree) .node > .node-importance {
+  top: 50%;
+  right: max(100%, calc(50% + var(--node-control-reach) * var(--treepad-control-scale,1)));
+  transform: translateY(-50%) scale(var(--treepad-control-scale,1));
+  transform-origin: right center;
+}
+:where(.treepad-tree) .node > .node-controls::after,
+:where(.treepad-tree) .node > :is(.node-add, .node-add-sibling, .node-importance)::before {
+  content: "";
+  position: absolute;
+}
+:where(.treepad-tree) .node > .node-controls::after {
+  inset: 100% 0 -5px;
+}
+:where(.treepad-tree) .previewbody:not([data-input=touch]) .stage:not(.is-node-dragging) .node:hover:not(.editing, .drop-before)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  width: max(calc(100% + 2px), calc(var(--node-control-reach) * 2 * var(--treepad-control-scale,1)));
+  height: max(calc(100% + 2px), calc(var(--node-control-size,24px) * var(--treepad-control-scale,1)));
+}
+:where(.treepad-tree) .node > :is(.node-add, .node-add-sibling, .node-importance)::before {
+  inset: -1px;
+}
+:where(.treepad-tree) .node > .node-importance[aria-expanded=true],
+:where(.treepad-tree) .node:hover > :is(.node-add, .node-controls, .node-add-sibling, .node-importance),
+:where(.treepad-tree) .node[data-type=virtual]:focus-visible > .node-controls,
+:where(.treepad-tree) .node > :is(.node-add, .node-add-sibling, .node-importance):focus-visible,
+:where(.treepad-tree) .node > .node-controls:has(:focus-visible) {
+  opacity: 1;
+  pointer-events: auto;
+}
+:where(.treepad-tree) .node.editing > :is(.node-add, .node-controls, .node-add-sibling, .node-importance) {
+  display: none;
+}
+:where(.treepad-tree) .stage.is-node-dragging .node > :is(.node-add, .node-controls, .node-add-sibling, .node-importance) {
+  opacity: 0;
+  pointer-events: none;
+}
+:where(.treepad-tree) .previewbody[data-input=touch] .node > :is(.node-add, .node-controls, .node-add-sibling, .node-importance):not(:focus-within) {
+  visibility: hidden;
+}
+:where(.treepad-tree) .previewbody[data-root-only] .node[data-type=virtual]:not(.editing) > .node-add {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+:where(.treepad-tree) .root-tap-area {
+  display: none;
+}
+@media (pointer: coarse) {
+  :where(.treepad-tree) .root-tap-area {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 28px;
+    transform: translate(-50%, -50%) scale(var(--treepad-control-scale,1));
+  }
+}
+:where(.treepad-tree) .touch-node-actions {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+}
+:where(.treepad-tree) .touch-node-actions[hidden],
+:where(.treepad-tree) .touch-node-actions [hidden] {
+  display: none;
+}
+:where(.treepad-tree) .touch-control-position {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+}
+:where(.treepad-tree) .touch-node-actions .node-controls {
+  pointer-events: auto;
+}
+:where(.treepad-tree) .node-controls .node-move-up {
+  position: relative;
+  margin-left: 5px;
+}
+:where(.treepad-tree) .node-controls .node-move-up::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--outline);
+}
+:where(.treepad-tree) .node-controls .node-move-up:is(:disabled, [aria-disabled=true]) {
+  opacity: 1;
+}
+:where(.treepad-tree) .node-controls .node-move-up:is(:disabled, [aria-disabled=true]) svg {
+  opacity: .35;
+}
+:where(.treepad-tree) .touch-node-actions :is(.node-add, .node-add-sibling, .node-importance, .node-controls button) {
+  pointer-events: auto;
+}
+:where(.treepad-tree) .previewbody[data-input=touch] .node :is(.label, .node-body) a {
+  -webkit-touch-callout: none;
+}
+:where(.treepad-tree) .mark-palette {
+  --mark-swatch-size:28px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 29;
+  display: grid;
+  grid-template-columns: repeat(4, var(--mark-swatch-size));
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-popover);
+  cursor: default;
+}
+:where(.treepad-tree) .mark-palette[hidden] {
+  display: none;
+}
+:where(.treepad-tree) .previewbody[data-input=touch] .mark-palette {
+  --mark-swatch-size:var(--touch-node-control-size);
+}
+:where(.treepad-tree) .mark-swatch {
+  display: grid;
+  place-items: center;
+  width: var(--mark-swatch-size);
+  height: var(--mark-swatch-size);
+  padding: 0;
+  border: 1px solid var(--outline);
+  border-radius: 50%;
+  background: var(--mark-bg);
+  color: var(--ink);
+  line-height: 0;
+}
+:where(.treepad-tree) .mark-swatch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+  pointer-events: none;
+}
+:where(.treepad-tree) .mark-swatch[aria-pressed=true] svg {
+  visibility: visible;
+}
+:where(.treepad-tree) .mark-clear {
+  --mark-clear-fill:#fff;
+  --mark-clear-slash:#6b6b6b;
+  width: var(--mark-swatch-size);
+  height: var(--mark-swatch-size);
+  padding: 0;
+  border: 1px solid var(--outline);
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 1px),
+      var(--mark-clear-slash) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)) var(--mark-clear-fill);
+}
+:where(.treepad-tree) .mark-clear:disabled {
+  opacity: .45;
+  cursor: default;
+}
+:where(.treepad-tree) :is(.mark-swatch, .mark-clear):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  :where(.treepad-tree) .mark-swatch:hover {
+    box-shadow: 0 0 0 2px var(--outline);
+  }
+  :where(.treepad-tree) .mark-clear:enabled:hover {
+    box-shadow: 0 0 0 2px var(--outline);
+  }
+}
+:where(.treepad-tree) .empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+:where(.treepad-tree) .empty[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.treepad-tree) .node,
+  .treepad-switch {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.treepad-tree) .node > :is(.node-add, .node-controls, .node-add-sibling, .node-importance) {
+    transition: none;
+  }
+}
+
+/* obsidian/styles.css */
+.workspace-leaf-content .view-content.treepad-plugin-content {
+  --treepad-styles:1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.treepad-plugin-view {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.treepad-plugin-view .treepad-tree {
+  --ink:var(--text-normal);
+  --text:var(--text-normal);
+  --muted:var(--text-muted);
+  --surface:var(--background-primary);
+  --chrome:var(--background-secondary);
+  --hover:var(--background-modifier-hover);
+  --outline:var(--background-modifier-border);
+  --selection:var(--text-selection);
+  --subtree-root:color-mix(in srgb,var(--interactive-accent) 34%,var(--background-primary));
+  --subtree-descendants:color-mix(in srgb,var(--interactive-accent) 13%,var(--background-primary));
+  --important:#ffce91;
+  --important-selected:#f9b361;
+  --accent:var(--interactive-accent);
+  --focus:var(--text-accent);
+  --radius-small:6px;
+  --radius-control:8px;
+  --shadow-popover:0 1px 2px #00000009,0 8px 24px #0000000d;
+  --node-control-size:24px;
+  --touch-node-control-size:32px;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  font-size: 16px;
+  line-height: normal;
+  --no-tooltip:true;
+}
+.theme-dark .treepad-plugin-view .treepad-tree {
+  --subtree-root:color-mix(in srgb,var(--interactive-accent) 42%,var(--background-primary));
+  --subtree-descendants:color-mix(in srgb,var(--interactive-accent) 18%,var(--background-primary));
+  --important:#6b4219;
+  --important-selected:#794924;
+  --mark-red:#6e2b27;
+  --mark-yellow:#5b4e14;
+  --mark-cyan:#1d5161;
+  --mark-blue:#2c3e72;
+  --mark-purple:#4b3271;
+  --mark-pink:#6a2b4d;
+  --mark-red-selected:#843632;
+  --mark-yellow-selected:#6e5e1b;
+  --mark-cyan-selected:#276475;
+  --mark-blue-selected:#384c88;
+  --mark-purple-selected:#5b3e87;
+  --mark-pink-selected:#7f365e;
+}
+.treepad-plugin-view .treepad-tree :where(*) {
+  box-sizing: border-box;
+}
+.treepad-plugin-view .treepad-tree button {
+  cursor: pointer;
+  height: auto;
+  box-shadow: none;
+}
+.treepad-plugin-view .treepad-tree .node-edit,
+.treepad-plugin-view .treepad-tree .node-edit:is(:focus, :focus-visible, :hover) {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+.treepad-plugin-view .treepad-tree :is(.node-add, .node-add-sibling, .node-importance, .node-controls button) {
+  width: var(--node-control-size);
+  height: var(--node-control-size);
+  min-width: 0;
+  padding: 0;
+  font-weight: inherit;
+  font-size: inherit;
+}
+.treepad-plugin-view .treepad-tree .mark-swatch {
+  width: var(--mark-swatch-size);
+  height: var(--mark-swatch-size);
+  min-width: 0;
+  padding: 0;
+  background-color: var(--mark-bg);
+}
+.treepad-plugin-view .treepad-tree .mark-clear {
+  width: var(--mark-swatch-size);
+  height: var(--mark-swatch-size);
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--outline);
+  background-color: var(--mark-clear-fill);
+}
+.treepad-plugin-view .treepad-tree .mark-clear:enabled:hover {
+  background-color: var(--mark-clear-fill);
+}
+.treepad-plugin-view .treepad-tree,
+.treepad-plugin-view .treepad-tree * {
+  corner-shape: round;
+}
+.treepad-plugin-view .treepad-tree .zoomlabel {
+  height: auto;
+  line-height: normal;
+  background-color: var(--chrome);
+}
+.treepad-plugin-view .treepad-tree .zoomlabel:active {
+  background-color: var(--hover);
+}
+.treepad-plugin-view .treepad-tree :is(.node-add, .node-add-sibling, .node-importance) {
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+.treepad-plugin-view .treepad-tree .node-controls button,
+.treepad-plugin-view .treepad-tree .node-controls button:disabled {
+  background-color: transparent;
+}
+.treepad-plugin-view .treepad-tree .node-importance[data-mark] {
+  background-color: color-mix(in srgb, var(--mark-bg) 80%, transparent);
+}
+.treepad-plugin-view .treepad-tree .node-edit {
+  background-color: transparent;
+}
+.treepad-plugin-view .treepad-tree .text-editor-input,
+.treepad-plugin-view .treepad-tree .text-editor-input:is(:focus, :focus-visible, :hover, :active) {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+.treepad-plugin-view .treepad-tree .text-action {
+  min-width: 0;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: inherit;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+}
+.treepad-plugin-view .treepad-tree .text-action:hover {
+  background-color: var(--hover);
+}
+.treepad-plugin-view .treepad-tree .node-controls button:enabled:not([aria-disabled=true]):hover {
+  background-color: var(--hover);
+}
+.treepad-plugin-view .treepad-tree :is(.node-add, .node-add-sibling, .node-importance):hover {
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+  background-image: linear-gradient(var(--hover), var(--hover));
+}
+.treepad-plugin-view .treepad-tree .node-importance[data-mark]:hover {
+  background-color: color-mix(in srgb, var(--mark-bg) 80%, transparent);
+}
+@media (hover: hover) {
+  .treepad-plugin-view .treepad-tree .zoomlabel:hover {
+    background-color: var(--chrome);
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+}
+.treepad-plugin-view .treepad-tree .node-stats {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.treepad-plugin-view .treepad-tree .node :is(.label, .node-body) a {
+  font-weight: inherit;
+}
+.treepad-plugin-view .treepad-tree .node-task {
+  appearance: auto;
+}
+.treepad-plugin-view .treepad-tree .node-task::after {
+  content: none;
+  display: none;
+}
+.treepad-plugin-view .treepad-tree .tree-alignment-switch {
+  width: 30px;
+  height: 18px;
+  min-width: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  background-image:
+    radial-gradient(
+      circle,
+      #fff 5.5px,
+      transparent 6px);
+  background-position: left center;
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
+}
+.treepad-plugin-view .treepad-tree .tree-alignment-switch:checked {
+  background-position: right center;
+}
+.treepad-plugin-view .treepad-tree .tree-alignment-switch::after,
+.treepad-plugin-view .treepad-tree .tree-alignment-switch:checked::after {
+  content: none;
+  display: none;
+}
+.treepad-plugin-view .treepad-tree .stage.is-exporting {
+  --ink:#202020;
+  --muted:#6b6b6b;
+  --surface:#fff;
+  --chrome:#f5f5f5;
+  --outline:#d9d9d9;
+  --important:#ffce91;
+}
+.treepad-plugin-view .treepad-tree .stage:not(.is-exporting) .node[data-type=virtual]:not([data-important]) {
+  --node-background:var(--background-secondary);
+}
+.treepad-plugin-readonly {
+  padding: 0 10px 6px;
+  color: var(--text-warning);
+  font-size: 12px;
+}
+.markdown-source-view .cm-line.treepad-tree-line {
+  background: var(--background-modifier-hover);
+}
+.cm-gutterElement.treepad-tree-line-gutter {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.treepad-plugin-view .treepad-tree .stage:not(.is-exporting) .node :is(.label, .node-body) a.internal-link {
+  color: var(--link-color);
+  text-decoration-line: underline;
+  text-decoration-color: var(--link-color);
+}
+.treepad-plugin-view .treepad-tree .stage:not(.is-exporting) .node :is(.label, .node-body) a.tag {
+  color: var(--tag-color);
+  text-decoration: none;
+}
+.treepad-plugin-file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 6px 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.treepad-plugin-status {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transform: translateX(-50%);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 12px;
+  box-shadow: var(--shadow-s);
+  pointer-events: none;
+}
+.treepad-plugin-status[hidden] {
+  display: none;
+}
+.markdown-reading-view .markdown-preview-view .treepad-plugin-preview-selected {
+  background: var(--text-selection);
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--text-selection);
+}
+.view-action.treepad-plugin-history[aria-disabled=true] {
+  opacity: .35;
+  cursor: default;
+  background: transparent;
+}
